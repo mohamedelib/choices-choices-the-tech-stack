@@ -1,0 +1,25 @@
+---
+// CSS wordt geïmporteerd (globaal), net als de bundle in 11ty
+import "./Header.css";
+import links from "../data/links.json";
+---
+
+<header>
+  <nav>
+    <button popovertarget="menu">Menu</button>
+
+    <ul id="menu" popover="auto">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.to}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  import "./Header.js";
+</script>
